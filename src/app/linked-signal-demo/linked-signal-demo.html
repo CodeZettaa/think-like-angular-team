@@ -1,0 +1,20 @@
+<h2>Avaiable colors</h2>
+
+@for (color of colors(); track color) {
+<button (click)="selectColor(color)"> {{color}} </button>
+}
+
+<h3>selected : {{selectedColor()}} </h3>
+
+
+<button (click)="changeProduct()">
+    Product B
+</button>
+
+<button (click)="changeToAntherProduct()">
+    Product C
+</button>
+
+<button (click)="clearColor()">
+    Clear
+</button>

@@ -1,0 +1,69 @@
+.status {
+    background-color: teal;
+    color: white;
+}
+
+.error {
+    background-color: red;
+    color: white;
+}
+
+.user-skeleton {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    max-width: 360px;
+}
+
+.skeleton {
+    background: linear-gradient(90deg,
+            #eeeeee 25%,
+            #dddddd 50%,
+            #eeeeee 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 6px;
+}
+
+.bg-main {
+    background-color: teal;
+}
+
+.skeleton-title {
+    width: 60%;
+    height: 24px;
+    margin-bottom: 16px;
+}
+
+.skeleton-text {
+    width: 85%;
+    height: 16px;
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+    }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

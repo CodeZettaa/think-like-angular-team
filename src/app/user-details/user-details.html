@@ -1,0 +1,74 @@
+<h2>User Details</h2>
+
+
+<button (click)="selectUser(1)">user 1</button>
+
+<button (click)="selectUser(2)">user 2</button>
+
+<button (click)="selectUser(3)">user 3</button>
+
+<button (click)="refreshUser()" [disabled]="userResource.isLoading() || userResource.status() == 'idle'">refresh
+    user</button>
+
+<button (click)="clearSelection()">clear selection</button>
+
+
+<hr>
+<button (click)="requestDelay.set(1000)">fast load</button>
+<button (click)="requestDelay.set(6000)">slow load</button>
+
+
+
+<hr>
+
+@if(liveCounter.hasValue()) {
+<h2 class="bg-main"> {{liveCounter.value()}} </h2>
+}@else {
+<p>waiting for first value</p>
+}
+
+
+<hr>
+
+
+<h2> userSelected id : {{selectedUserId() ?? 'none'}} </h2>
+<h2 class="status"> resource status : {{userResource.status()}} </h2>
+
+
+@if (userResource.status() === 'idle') {
+<p>please select user id</p>
+}@else if (userResource.status() === 'loading') {
+<!-- (userResource.isLoading() true ,,,, loading ... preloading -->
+<div class="user-skeleton" aria-hidden="true">
+
+    <span class="sr-only"></span>
+    <div class="skeleton skeleton-title"></div>
+    <div class="skeleton skeleton-text"></div>
+
+
+</div>
+
+}@else if(userResource.status() === 'error') {
+<p class=" error"> {{errorMessage()}} </p>
+<button (click)="refreshUser()" [disabled]="userResource.isLoading()">
+    Try Again
+</button>
+}@else if (userResource.hasValue()) {
+
+@if (userResource.status() === 'reloading') {
+<p>refresh the data</p>
+}
+<h2> {{userResource.value().name}} </h2>
+<p> {{userResource.value().email}} </p>
+
+}@else {
+<p>no data avaiable</p>
+}
+
+
+@for (user of users(); track user.id) {
+<button (click)="selectUser(user.id)"> {{user.name}} </button>
+}
+
+<button (click)="clearSelection()"> clear selection </button>
+<button (click)="usersResource.reload()"> reload </button>

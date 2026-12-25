@@ -1,0 +1,184 @@
+<main class="page">
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-logo">&lt;/&gt;</div>
+
+            <div>
+                <strong>CodeZetta</strong>
+                <span>Angular Reactivity Lab</span>
+            </div>
+        </div>
+
+        <div class="episode">
+            MODULE 06 / EP 08
+        </div>
+    </header>
+
+    <section class="login-card">
+
+        <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10" width="16" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                <path d="M12 14v3" />
+            </svg>
+        </div>
+
+        <div class="card-heading">
+            <h1>Welcome back.</h1>
+            <p>Enter your credentials to continue.</p>
+        </div>
+
+        <form [formRoot]="loginForm">
+
+            <fieldset [disabled]="formState.submitting()">
+                <div class="field">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input id="email" [formField]="loginForm.email" type="email" placeholder="you@example.com"
+                        autocomplete="email" />
+
+                    @if(emailState.pending()) {
+                    <small class="filed-pending">checking email avaiableity ....</small>
+                    }@else if (emailState.touched()) {
+                    @if (emailState.valid()) {
+                    <small class="field-success"> Email is avaiable </small>
+                    }
+                    @for (error of emailState.errors(); track $index) {
+                    <small class="field-error">
+                        {{error.message}}
+                    </small>
+                    }
+                    }
+
+
+                </div>
+
+                <div class="field">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input id="password" type="password" [formField]="loginForm.password"
+                        placeholder="Enter your password" autocomplete="current-password" />
+                    @if (passwordState.touched() && passwordState.invalid()) {
+                    @for (error of passwordState.errors(); track $index) {
+                    <small class="field-error">
+                        {{error.message}}
+                    </small>
+                    }
+                    }
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">confirm Password</label>
+                    <input type="password" id="confirmPassword" [formField]="loginForm.confirmPassword"
+                        placeholder="Confirm your password">
+                    @if (loginForm.confirmPassword().touched()) {
+                    @for (error of loginForm.confirmPassword().errors(); track $index) {
+                    <small class="field-error"> {{error.message}} </small>
+                    }
+                    }
+                </div>
+
+                <div class="field">
+                    <label for="accountType">Account type</label>
+
+                    <select id="accountType" [formField]="loginForm.accountType">
+                        <option value="personal">Personal</option>
+                        <option value="buisness">Busniess</option>
+
+                    </select>
+                </div>
+
+                @if (!loginForm.companyName().hidden()) {
+                <div class="field">
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName" [formField]="loginForm.companyName"
+                        placeholder="Your Company name">
+                    @if(loginForm.companyName().touched()) {
+                    @for (error of loginForm.companyName().errors(); track $index) {
+                    <small class="field-error"> {{error.message}} </small>
+                    }
+                    }
+                </div>
+                }
+                <h3 class="section-title">Address</h3>
+                <div class="field">
+                    <label for="">City</label>
+                    <input type="text" [formField]="loginForm.address.city" placeholder="please enter the city">
+                    @if (loginForm.address.city().touched() && loginForm.address.city().invalid()) {
+                    <p> {{loginForm.address.city().errors()[0].message| json}} </p>
+                    }
+
+                </div>
+                <div class="field">
+                    <label for="">Street</label>
+                    <input type="text" [formField]="loginForm.address.street" placeholder="please enter the street">
+                    @if (loginForm.address.street().touched() && loginForm.address.street().invalid()) {
+                    <p> {{loginForm.address.street().errors() | json}} </p>
+                    }
+                </div>
+
+                <h3 class="section-title">Phone numbers</h3>
+                @for (phone of loginForm.phones; track phone) {
+                <div class="phone-row">
+                    <input type="tel" [formField]="phone.number" placeholder="Enter phone number">
+                    <button type="button" class="remove-button" (click)="removePhone(phone.id().value())">
+                        Remove
+                    </button>
+                </div>
+                @if (phone.number().touched()) {
+                @for (error of phone.number().errors(); track $index) {
+                <small class="field-error"> {{error.message}} </small>
+                }
+                }
+                }
+                <button type="button" class="add-button" (click)="addPhone()">
+                    + Add phone
+                </button>
+            </fieldset>
+
+
+
+            @if (registerationSuccess()) {
+            <div>Account created succesfully</div>
+            }
+
+            @for (error of formState.errors(); track $index) {
+            <small class="field-error"> {{error.message}} </small>
+            }
+
+            <button class="primary-button" type="submit" [disabled]="formState.submitting()">
+                @if(formState.submitting()) {
+                <span class="spinner"></span> creating account ....
+                }@else {
+                Create Account
+                }
+
+            </button>
+
+        </form>
+
+
+
+
+
+
+        <!-- Model preview goes here -->
+
+    </section>
+
+
+
+    <footer>
+        Reactive Forms · Angular 21 · CodeZetta
+    </footer>
+
+</main>
